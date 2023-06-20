@@ -1,0 +1,147 @@
+package android.singidunum.ac.subscriptionmanager;
+
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.fragment.app.Fragment;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.Query;
+import com.google.firebase.database.ValueEventListener;
+
+public class GroupsFragment extends Fragment {
+
+    Button buttonAddGroup;
+    AlertDialog dialog;
+    LinearLayout layout;
+    FirebaseAuth mAuth;
+    FirebaseUser currentUser;
+    FirebaseDatabase db;
+    DatabaseReference userReference;
+
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+        View view = inflater.inflate(R.layout.fragment_groups, container, false);
+
+        initialisation(view);
+        loadUserGroups();
+        onClickListeners();
+        buildDialog();
+
+        return view;
+    }
+
+    private void initialisation(View view) {
+        buttonAddGroup = view.findViewById(R.id.btn_add_group);
+        layout = view.findViewById(R.id.container);
+        db = FirebaseDatabase.getInstance("https://subscription-manager-507cb-default-rtdb.europe-west1.firebasedatabase.app/");
+        mAuth = FirebaseAuth.getInstance();
+        currentUser = mAuth.getCurrentUser();
+        String uid = currentUser.getUid();
+        userReference = db.getReference("User").child(uid);
+    }
+    public void loadUserGroups(){
+        DatabaseReference groupsReference = db.getReference("groups");
+        Query userGroupsQuery = groupsReference.orderByChild("userId").equalTo(currentUser.getUid());
+        userGroupsQuery.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                // Clear existing card views
+                layout.removeAllViews();
+
+                // Iterate over the retrieved groups and create card views dynamically
+                for (DataSnapshot groupSnapshot : dataSnapshot.getChildren()) {
+                    Group group = groupSnapshot.getValue(Group.class);
+                    if (group != null) {
+                        createCardView(group);
+                    }
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+            // Handle the error, if needed
+            }
+        });
+    }
+
+    private void createCardView(Group group) {
+        // Inflate the card view layout
+        View cardView = getLayoutInflater().inflate(R.layout.cardview, null);
+
+        // Set the group name on the card view
+        TextView groupName = cardView.findViewById(R.id.tv_group_name);
+        groupName.setText(group.getGroupName());
+
+        // Add the card view to the layout
+        layout.addView(cardView);
+    }
+    private void onClickListeners() {
+        buttonAddGroup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.show();
+            }
+        });
+    }
+    private void buildDialog(){
+        AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+        View view = getLayoutInflater().inflate(R.layout.dialog_add_group, null);
+
+        EditText editGroupName = view.findViewById(R.id.et_group_name);
+
+        builder.setView(view);
+        builder.setTitle("Enter the name of your group:")
+                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        addCard(editGroupName.getText().toString());
+                    }
+                })
+                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                    }
+                });
+        dialog = builder.create();
+    }
+    void addCard(String name) {
+        View view = getLayoutInflater().inflate(R.layout.cardview, null);
+        TextView groupName = view.findViewById(R.id.tv_group_name);
+
+        groupName.setText(name);
+
+        if (currentUser != null) {
+
+            // Generate a new group ID
+            String groupId = userReference.child("groups").push().getKey();
+
+            // Create a new group entry with the group name
+            DatabaseReference groupRef = FirebaseDatabase.getInstance("https://subscription-manager-507cb-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Groups").child(groupId);
+            groupRef.child("name").setValue(name);
+
+            // Add the group ID to the user's groupIds list
+            userReference.child("groupIds").push().setValue(groupId);
+        }
+
+        layout.addView(view);
+    }
+}

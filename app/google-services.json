@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "800254942918",
+    "project_id": "subscription-manager-507cb",
+    "storage_bucket": "subscription-manager-507cb.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:800254942918:android:5982aaa1d1dad5f2bb81c7",
+        "android_client_info": {
+          "package_name": "android.singidunum.ac.subscriptionmanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBvpDUoKE9921QtROhkXjJXKD4zUdYIIyU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
