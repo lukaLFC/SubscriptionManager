@@ -1,15 +1,14 @@
 package android.singidunum.ac.subscriptionmanager;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.viewpager2.widget.ViewPager2;
-
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView.OnNavigationItemSelectedListener;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.viewpager2.widget.ViewPager2;
+
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -55,14 +54,12 @@ public class MainActivity extends AppCompatActivity {
             @SuppressLint("NonConstantResourceId")
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-                if (item.getItemId() == R.id.bn_groups) {
+                if (item.getItemId() == R.id.bn_notification_group) {
                     viewPager2.setCurrentItem(0);
-                } else if (item.getItemId() == R.id.bn_notification_group) {
+                } else if (item.getItemId() == R.id.bn_groups) {
                     viewPager2.setCurrentItem(1);
-                } else if (item.getItemId() == R.id.bn_notification_subscriptions) {
-                    viewPager2.setCurrentItem(2);
                 } else if (item.getItemId() == R.id.bn_account) {
-                    viewPager2.setCurrentItem(3);
+                    viewPager2.setCurrentItem(2);
                 } else {
                     throw new IllegalStateException("Unexpected value: " + item.getItemId());
                 }
@@ -75,21 +72,21 @@ public class MainActivity extends AppCompatActivity {
             public void onPageSelected(int position) {
                 switch(position){
                     case 0:
-                        bottomNavigationView.getMenu().findItem(R.id.bn_groups).setChecked(true);
-                        break;
-                    case 1:
                         bottomNavigationView.getMenu().findItem(R.id.bn_notification_group).setChecked(true);
                         break;
-                    case 2:
-                        bottomNavigationView.getMenu().findItem(R.id.bn_notification_subscriptions).setChecked(true);
+                    case 1:
+                        bottomNavigationView.getMenu().findItem(R.id.bn_groups).setChecked(true);
                         break;
-                    case 3:
+                    case 2:
                         bottomNavigationView.getMenu().findItem(R.id.bn_account).setChecked(true);
                         break;
-
                 }
                 super.onPageSelected(position);
             }
         });
+
+        // Set the default item
+        viewPager2.setCurrentItem(1); // Sets bn_groups as the default item
+        bottomNavigationView.getMenu().findItem(R.id.bn_groups).setChecked(true);
     }
 }

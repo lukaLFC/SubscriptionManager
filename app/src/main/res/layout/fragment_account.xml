@@ -3,9 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AccountFragment"
+    android:background="@color/light_blue"
     android:orientation="vertical"
-    android:background="@color/light_blue">
+    tools:context=".AccountFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,8 +18,8 @@
             android:layout_height="100dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="15dp"
-            android:src="@drawable/ic_baseline_person_24"
-            android:background="@drawable/circle"/>
+            android:background="@drawable/circle"
+            android:src="@drawable/ic_baseline_person_24" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -31,9 +31,9 @@
                 android:id="@+id/tv_hello_message"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
                 android:text="@string/hey_username"
-                android:textSize="40sp"
-                android:layout_gravity="center_horizontal"/>
+                android:textSize="40sp" />
 
             <ImageButton
                 android:id="@+id/ib_edit_account"
@@ -51,39 +51,39 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
         android:layout_marginTop="15dp"
-        android:background="@color/dirty_white">
+        android:background="@color/dirty_white"
+        android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginTop="25dp">
+            android:layout_marginTop="25dp"
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
                 android:text="@string/first_name"
-                android:textSize="20sp"
                 android:textColor="@color/light_blue"
-                android:layout_marginLeft="20dp"/>
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/tv_account_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black"
-                android:text="Luka"
-                android:textSize="25sp"
                 android:layout_marginLeft="20dp"
-                android:layout_marginTop="5dp"/>
+                android:layout_marginTop="5dp"
+                android:text="Luka"
+                android:textColor="@color/black"
+                android:textSize="25sp" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginTop="5dp"
                 android:layout_marginLeft="20dp"
+                android:layout_marginTop="5dp"
                 android:layout_marginRight="20dp"
                 android:background="@color/light_blue" />
 
@@ -92,66 +92,32 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginTop="15dp">
+            android:layout_marginTop="15dp"
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
                 android:text="Last name"
                 android:textColor="@color/light_blue"
-                android:textSize="20sp"
-                android:layout_marginLeft="20dp"/>
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/tv_account_surname"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="5dp"
                 android:text="Ilić"
-                android:textSize="25sp"
-                android:layout_marginLeft="20dp"
                 android:textColor="@color/black"
-                android:layout_marginTop="5dp"/>
+                android:textSize="25sp" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
+                android:layout_marginLeft="20dp"
                 android:layout_marginTop="5dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:background="@color/light_blue" />
-
-        </LinearLayout>
-
-        <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginTop="15dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/username"
-                android:textColor="@color/light_blue"
-                android:textSize="20sp"
-                android:layout_marginLeft="20dp"/>
-
-            <TextView
-                android:id="@+id/tv_account_username"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="lukaLFC"
-                android:textSize="25sp"
-                android:textColor="@color/black"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="5dp"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="20dp"
                 android:layout_marginRight="20dp"
                 android:background="@color/light_blue" />
 
@@ -160,32 +126,66 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginTop="15dp">
+            android:layout_marginTop="15dp"
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:text="@string/username"
+                android:textColor="@color/light_blue"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/tv_account_username"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="5dp"
+                android:text="lukaLFC"
+                android:textColor="@color/black"
+                android:textSize="25sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginRight="20dp"
+                android:background="@color/light_blue" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
                 android:text="@string/email"
                 android:textColor="@color/light_blue"
-                android:textSize="20sp"
-                android:layout_marginLeft="20dp"/>
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/tv_account_email"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="lukailic13@gmail.com"
-                android:textSize="25sp"
-                android:textColor="@color/black"
                 android:layout_marginLeft="20dp"
-                android:layout_marginTop="5dp"/>
+                android:layout_marginTop="5dp"
+                android:text="lukailic13@gmail.com"
+                android:textColor="@color/black"
+                android:textSize="25sp" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginTop="5dp"
                 android:layout_marginLeft="20dp"
+                android:layout_marginTop="5dp"
                 android:layout_marginRight="20dp"
                 android:background="@color/light_blue" />
 
@@ -193,13 +193,13 @@
 
         <Button
             android:id="@+id/btn_logout"
-            android:text="Log out"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="25dp"
             android:layout_gravity="center|bottom"
-            android:textColor="@color/dirty_white"
-            android:background="@drawable/button_cancel_drawable"/>
+            android:layout_marginTop="25dp"
+            android:background="@drawable/button_cancel_drawable"
+            android:text="Log out"
+            android:textColor="@color/dirty_white" />
 
     </LinearLayout>
 

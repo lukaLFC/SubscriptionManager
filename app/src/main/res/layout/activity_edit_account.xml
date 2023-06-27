@@ -4,19 +4,19 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/white"
+    android:background="@color/dirty_white"
     android:gravity="top"
+    android:orientation="vertical"
     tools:context=".EditAccount">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
-        app:title="@string/edit_account_details"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorPrimary"
         android:elevation="4dp"
-        android:theme="@style/ThemeOverlay.AppCompat.ActionBar" />
+        android:theme="@style/ThemeOverlay.AppCompat.ActionBar"
+        app:title="@string/edit_account_details" />
 
     <ScrollView
         android:id="@+id/scroll"
@@ -34,12 +34,12 @@
                 android:id="@+id/img_profile_image"
                 android:layout_width="100dp"
                 android:layout_height="100dp"
-                android:minHeight="100dp"
-                android:minWidth="100dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="15dp"
-                android:src="@drawable/ic_baseline_person_24"
-                android:background="@drawable/circle"/>
+                android:background="@drawable/circle"
+                android:minWidth="100dp"
+                android:minHeight="100dp"
+                android:src="@drawable/ic_baseline_person_24" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
@@ -50,10 +50,10 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_name"
-                    android:hint="First name"
+                    style="@style/MyTextInputEditTextStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/MyTextInputEditTextStyle"/>
+                    android:hint="First name" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -66,10 +66,10 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_surname"
-                    android:hint="Last name"
+                    style="@style/MyTextInputEditTextStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/MyTextInputEditTextStyle"/>
+                    android:hint="Last name" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -82,10 +82,11 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_username"
-                    android:hint="@string/username"
+                    style="@style/MyTextInputEditTextStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/MyTextInputEditTextStyle"/>
+                    android:editable="false"
+                    android:hint="@string/username" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -98,34 +99,34 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_email"
-                    android:hint="@string/email"
+                    style="@style/MyTextInputEditTextStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/MyTextInputEditTextStyle"
-                    android:editable="false"/>
+                    android:editable="false"
+                    android:hint="@string/email" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
             <Button
                 android:id="@+id/btn_save"
-                android:text="Save"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
+                android:background="@drawable/button_agree_drawable"
                 android:backgroundTint="@color/deep_blue"
-                android:textColor="@color/dirty_white"
-                android:background="@drawable/button_agree_drawable"/>
+                android:text="Save"
+                android:textColor="@color/dirty_white" />
 
             <Button
                 android:id="@+id/btn_cancel"
-                android:text="Cancel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
                 android:layout_gravity="center|bottom"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/button_cancel_drawable"
                 android:backgroundTint="@color/red"
-                android:textColor="@color/dirty_white"
-                android:background="@drawable/button_cancel_drawable"/>
+                android:text="Cancel"
+                android:textColor="@color/dirty_white" />
 
         </LinearLayout>
 

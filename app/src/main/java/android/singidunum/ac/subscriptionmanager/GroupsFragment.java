@@ -2,6 +2,7 @@ package android.singidunum.ac.subscriptionmanager;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -59,7 +60,7 @@ public class GroupsFragment extends Fragment {
     }
     public void loadUserGroups(){
         DatabaseReference groupsReference = db.getReference("groups");
-        Query userGroupsQuery = groupsReference.orderByChild("userId").equalTo(currentUser.getUid());
+        Query userGroupsQuery = groupsReference.orderByChild("adminId").equalTo(currentUser.getUid());
         userGroupsQuery.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -89,6 +90,18 @@ public class GroupsFragment extends Fragment {
         // Set the group name on the card view
         TextView groupName = cardView.findViewById(R.id.tv_group_name);
         groupName.setText(group.getGroupName());
+
+        // Set an OnClickListener for the card view
+        cardView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Start the ViewGroupActivity and pass the group information
+                Intent intent = new Intent(getContext(), ViewGroupActivity.class);
+                intent.putExtra("uid", group.getUid()); // Pass the group UID
+                intent.putExtra("adminId", group.getAdminId());
+                startActivity(intent);
+            }
+        });
 
         // Add the card view to the layout
         layout.addView(cardView);
@@ -130,13 +143,13 @@ public class GroupsFragment extends Fragment {
         groupName.setText(name);
 
         if (currentUser != null) {
-
             // Generate a new group ID
-            String groupId = userReference.child("groups").push().getKey();
+            String groupId = db.getReference("groups").push().getKey();
 
-            // Create a new group entry with the group name
-            DatabaseReference groupRef = FirebaseDatabase.getInstance("https://subscription-manager-507cb-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Groups").child(groupId);
-            groupRef.child("name").setValue(name);
+            // Create a new group entry with the group name and admin ID
+            Group group = new Group(groupId, name, currentUser.getUid(), true);
+            DatabaseReference groupRef = db.getReference("groups").child(groupId);
+            groupRef.setValue(group);
 
             // Add the group ID to the user's groupIds list
             userReference.child("groupIds").push().setValue(groupId);

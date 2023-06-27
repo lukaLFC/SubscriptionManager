@@ -18,8 +18,11 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -116,34 +119,56 @@ public class Register extends AppCompatActivity {
                     return;
                 }
 
-                mAuth.createUserWithEmailAndPassword(email, password)
-                        .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                            @Override
-                            public void onComplete(@NonNull Task<AuthResult> task) {
-                                progressBar.setVisibility(View.GONE);
-                                if (task.isSuccessful()) {
-                                    Toast.makeText(Register.this, "Account created.",
-                                            Toast.LENGTH_SHORT).show();
+                // Check if the username is already taken
+                DatabaseReference usernameRef = db.getReference("Usernames").child(username);
+                usernameRef.addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        if (snapshot.exists()) {
+                            // Username already exists, show error and return
+                            Toast.makeText(Register.this, "Username already taken!", Toast.LENGTH_SHORT).show();
+                            progressBar.setVisibility(View.GONE);
+                        } else {
+                            // Username is available, proceed with registration
+                            mAuth.createUserWithEmailAndPassword(email, password)
+                                    .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<AuthResult> task) {
+                                            progressBar.setVisibility(View.GONE);
+                                            if (task.isSuccessful()) {
+                                                // Account created successfully
+                                                Toast.makeText(Register.this, "Account created.", Toast.LENGTH_SHORT).show();
 
-                                    // upiše u User u bazi
-                                    mAuth = FirebaseAuth.getInstance();
-                                    FirebaseUser currentUser = mAuth.getCurrentUser();
-                                    String uid = currentUser.getUid();
-                                    reference = db.getReference("User").child(uid);
+                                                // Store user data in the database
+                                                mAuth = FirebaseAuth.getInstance();
+                                                FirebaseUser currentUser = mAuth.getCurrentUser();
+                                                String uid = currentUser.getUid();
+                                                reference = db.getReference("User").child(uid);
 
-                                    User user = new User(uid, firstName, lastName, username, email, hashedPassword, profileImage);
-                                    reference.setValue(user);
+                                                User user = new User(uid, firstName, lastName, username, email, hashedPassword, profileImage);
+                                                reference.setValue(user);
 
-                                    Intent intent = new Intent(getApplicationContext(), Login.class);
-                                    startActivity(intent);
-                                    finish();
-                                } else {
-                                    // If sign in fails, display a message to the user.
-                                    Toast.makeText(Register.this, "Authentication failed.",
-                                            Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                        });
+                                                // Save the username in a separate "Usernames" node to check for uniqueness
+                                                usernameRef.setValue(uid);
+
+                                                Intent intent = new Intent(getApplicationContext(), Login.class);
+                                                startActivity(intent);
+                                                finish();
+                                            } else {
+                                                // If sign in fails, display a message to the user.
+                                                Toast.makeText(Register.this, "Authentication failed.", Toast.LENGTH_SHORT).show();
+                                            }
+                                        }
+                                    });
+                        }
+                    }
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        // Handle error if database operation is canceled
+                        Toast.makeText(Register.this, "Error checking username availability.", Toast.LENGTH_SHORT).show();
+                        progressBar.setVisibility(View.GONE);
+                    }
+                });
             }
         });
     }

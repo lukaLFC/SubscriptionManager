@@ -124,45 +124,6 @@ public class EditAccount extends AppCompatActivity {
                 // Handle database error
             }
         });
-
-        /*
-        reference.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                // Check if the data snapshot exists and contains data
-                if (dataSnapshot.exists()) {
-                    // Retrieve the user object from the dataSnapshot
-                    User user = dataSnapshot.getValue(User.class); // Ovaj deo je loš
-                    if (user != null) {
-                        // Access the user data and update the TextViews
-                        String firstName = user.getFirstName();
-                        String lastName = user.getLastName();
-                        String username = user.getUserName();
-                        String email = user.getEmail();
-
-                        EditTextFirstName.setText(firstName);
-                        EditTextLastName.setText(lastName);
-                        EditTextUsername.setText(username);
-                        EditTextEmail.setText(email);
-
-                        // Check if the user has a profile image URL
-                        if (user.getProfileImageUrl() != null && !user.getProfileImageUrl().isEmpty()) {
-                            String profileImageUrl = user.getProfileImageUrl();
-                            // Load the image using Picasso
-                            Picasso.get()
-                                    .load(profileImageUrl)
-                                    .into(ImageViewProfileImage);
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-
-            }
-        });
-        */
     }
     public void onClickListeners(){
         ButtonSave.setOnClickListener(new View.OnClickListener() {
@@ -171,12 +132,10 @@ public class EditAccount extends AppCompatActivity {
 
                 String firstName = EditTextFirstName.getText().toString();
                 String lastName = EditTextLastName.getText().toString();
-                String username = EditTextUsername.getText().toString();
 
                 HashMap User = new HashMap();
                 User.put("firstName", firstName);
                 User.put("lastName", lastName);
-                User.put("userName", username);
 
                 reference.updateChildren(User).addOnCompleteListener(new OnCompleteListener() {
                     @Override
@@ -184,7 +143,6 @@ public class EditAccount extends AppCompatActivity {
                         if (task.isSuccessful()) {
                             uploadImage();
                             finish();
-                            Toast.makeText(EditAccount.this, "Successfully updated", Toast.LENGTH_SHORT).show();
                         } else {
                             Toast.makeText(EditAccount.this, "Failed to update", Toast.LENGTH_SHORT).show();
                         }

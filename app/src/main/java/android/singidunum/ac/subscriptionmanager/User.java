@@ -1,12 +1,12 @@
 package android.singidunum.ac.subscriptionmanager;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class User {
     String uid, firstName, lastName, userName, email, password;
     String profileImageUrl;
-    private List<String> groupIds; // to store the Group ids
+    private Map<String, String> groupIds; // to store the Group ids
 
     public User() {
     }
@@ -18,7 +18,7 @@ public class User {
         this.email = email;
         this.password = password;
         this.profileImageUrl = profileImageUrl;
-        groupIds = new ArrayList<>();
+        groupIds = new HashMap<>();
     }
 
     public String getUid() {
@@ -77,11 +77,11 @@ public class User {
         this.profileImageUrl = profileImageUrl;
     }
 
-    public List<String> getGroupIds() {
+    public Map<String, String> getGroupIds() {
         return groupIds;
     }
 
-    public void setGroupIds(List<String> groupIds) {
+    public void setGroupIds(Map<String, String> groupIds) {
         this.groupIds = groupIds;
     }
 }

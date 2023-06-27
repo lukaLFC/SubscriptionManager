@@ -14,15 +14,14 @@ public class ViewPagerAdapter extends FragmentStateAdapter {
     @Override
     public Fragment createFragment(int position) {
         switch (position){
-            case 0: return new GroupsFragment();
-            case 1: return new RequestsFragment();
-            case 2: return new NotificationsFragment();
-            case 3: return new AccountFragment();
+            case 0: return new NotificationsFragment();
+            case 1: return new GroupsFragment();
+            case 2: return new AccountFragment();
             default: return new GroupsFragment();
         }
     }
     @Override
     public int getItemCount() {
-        return 4;
+        return 3;
     }
 }

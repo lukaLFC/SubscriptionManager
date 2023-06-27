@@ -15,9 +15,18 @@
         android:theme="@style/Base.Theme.SubscriptionManager"
         tools:targetApi="31">
         <activity
+            android:name=".GroupUserProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".EditGroupActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ViewGroupActivity"
+            android:exported="false" />
+        <activity
             android:name=".EditAccount"
             android:exported="false"
-            android:theme="@style/AppTheme"/>
+            android:theme="@style/AppTheme" />
         <activity
             android:name=".Register"
             android:exported="false"
@@ -35,7 +44,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/AppTheme"></activity>
+            android:theme="@style/AppTheme" />
     </application>
 
 </manifest>
