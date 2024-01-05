@@ -76,7 +76,7 @@ public class EditGroupActivity extends AppCompatActivity {
 
     public void actionBar(){
         setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(false); // Enable the back button in the action bar
+        getSupportActionBar().setDisplayHomeAsUpEnabled(false); // enables the back button in the action bar
     }
     private void retrieveGroupDetails(String groupUid) {
         DatabaseReference groupRef = db.getReference("groups").child(groupUid);

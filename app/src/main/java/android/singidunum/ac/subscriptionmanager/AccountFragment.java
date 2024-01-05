@@ -120,46 +120,5 @@ public class AccountFragment extends Fragment {
                 // Handle database error
             }
         });
-
-        /*
-        reference.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                // Check if the data snapshot exists and contains data
-                if (dataSnapshot.exists()) {
-                    // Retrieve the user object from the dataSnapshot
-                    User user = dataSnapshot.getValue(User.class); // ovaj deo je loš
-                    if (user != null) {
-                        // Access the user data and update the TextViews
-                        String firstName = user.getFirstName();
-                        String lastName = user.getLastName();
-                        String username = user.getUserName();
-                        String email = user.getEmail();
-                        String greeting = "Hello, " + username + "!";
-
-                        textViewHelloMessage.setText(greeting);
-                        textViewAccountName.setText(firstName);
-                        textViewAccountSurname.setText(lastName);
-                        textViewAccountUsername.setText(username);
-                        textViewAccountEmail.setText(email);
-
-                        // Check if the user has a profile image URL
-                        if (user.getProfileImageUrl() != null && !user.getProfileImageUrl().isEmpty()) {
-                            String profileImageUrl = user.getProfileImageUrl();
-                            // Load the image using Picasso
-                            Picasso.get()
-                                    .load(profileImageUrl)
-                                    .into(imageViewProfileImage);
-                        }
-                    }
-                }
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                // Handle database error
-            }
-        });
-    */
     }
 }

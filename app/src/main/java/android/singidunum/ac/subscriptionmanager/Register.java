@@ -68,7 +68,6 @@ public class Register extends AppCompatActivity {
     }
 
     public void onClickListeners(){
-
         textViewGoToLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
