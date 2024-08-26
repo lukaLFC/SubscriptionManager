@@ -71,7 +71,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20dp"
-                    android:text="Months payed"
+                    android:text="Months paid"
                     android:textColor="@color/light_blue"
                     android:textSize="20sp" />
 
@@ -116,7 +116,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="20dp"
-                    android:text="Months not payed"
+                    android:text="Months not paid"
                     android:textColor="@color/light_blue"
                     android:textSize="20sp" />
 
