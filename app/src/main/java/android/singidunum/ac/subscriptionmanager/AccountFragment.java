@@ -24,7 +24,7 @@ import com.squareup.picasso.Picasso;
 
 public class AccountFragment extends Fragment {
 
-    ImageView imageViewProfileImage;
+    ImageView imageViewProfileImage; // testing
     TextView textViewHelloMessage;
     TextView textViewAccountName;
     TextView textViewAccountSurname;
