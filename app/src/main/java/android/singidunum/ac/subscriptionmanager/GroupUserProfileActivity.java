@@ -4,7 +4,6 @@ import static android.icu.lang.UCharacter.GraphemeClusterBreak.V;
 
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -35,12 +34,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.io.File;
-import java.time.LocalDate;
-import java.time.Month;
-import java.time.YearMonth;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
 
 public class GroupUserProfileActivity extends AppCompatActivity {
@@ -63,7 +57,6 @@ public class GroupUserProfileActivity extends AppCompatActivity {
     Button ButtonGroupUserAddPayment;
     private ViewGroup containerMonthsPayed;
     private ViewGroup containerMonthsNotPayed;
-    private static final DateTimeFormatter MONTH_YEAR_FORMATTER = DateTimeFormatter.ofPattern("MMMM yyyy");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -172,6 +165,7 @@ public class GroupUserProfileActivity extends AppCompatActivity {
                     for (DataSnapshot childSnapshot : dataSnapshot.getChildren()) {
                         GroupUser groupUser = childSnapshot.getValue(GroupUser.class);
                         if (groupUser != null) {
+                            groupUser.migrateLegacyDates(childSnapshot.getRef());
                             groupUsers.add(groupUser);
                         }
                     }
@@ -188,7 +182,8 @@ public class GroupUserProfileActivity extends AppCompatActivity {
                                     group = snapshot.getValue(Group.class);
                                     // Set the toolbar's title here
                                     toolbar.setTitle(groupUser.getName());
-                                    TextViewGroupUserMemberSince.setText(groupUser.getUserStartMonth() + " " + user.getUserStartYear());
+                                    Long memberSince = groupUser.resolveStartDate();
+                                    TextViewGroupUserMemberSince.setText(memberSince != null ? AppDates.format(memberSince) : getString(R.string.not_set));
 
                                     groupUserMonthsPayed();
 
@@ -217,19 +212,18 @@ public class GroupUserProfileActivity extends AppCompatActivity {
             }
 
             private void groupUserMonthsPayed() {
-                String currentMonth = getCurrentMonth();
-                String currentYear = getCurrentYear();
-                String userStartMonth = groupUser.getUserStartMonth();
-                String userStartYear = groupUser.getUserStartYear();
-
-                ArrayList<String> userMonths = new ArrayList<String>();
-                userMonths = calculateUserMonths(currentMonth, currentYear, userStartMonth, userStartYear);
+                Long startDate = groupUser.resolveStartDate();
+                ArrayList<String> userMonths = startDate == null
+                        ? new ArrayList<String>()
+                        : new ArrayList<>(AppDates.monthsFrom(startDate));
 
                 ArrayList<String> userMonthsPayed = new ArrayList<>();
                 ArrayList<String> userMonthsNotPayed = new ArrayList<>();
 
-                Integer userMonthsPayedInt = groupUser.getTotalMoneyGiven() / group.getPrice();
-                groupUser.setTotalMoneyOwed(group.getPrice() * userMonths.size());
+                // A group created without a price has price 0 (or none): avoid dividing by zero
+                int price = group.getPrice() == null ? 0 : group.getPrice();
+                int userMonthsPayedInt = price > 0 ? groupUser.getTotalMoneyGiven() / price : 0;
+                groupUser.setTotalMoneyOwed(price * userMonths.size());
 
                 int i = 0;
                 while (i < userMonths.size() && i < userMonthsPayedInt) {
@@ -280,49 +274,6 @@ public class GroupUserProfileActivity extends AppCompatActivity {
                 });
             }
 
-            private ArrayList<String> calculateUserMonths(String currentMonth, String currentYear, String userStartMonth, String userStartYear) {
-                ArrayList<String> userMonths = new ArrayList<>();
-
-                // Parse the provided month and year strings
-                int startYear = Integer.parseInt(userStartYear);
-                int endYear = Integer.parseInt(currentYear);
-                int startMonth = 0;
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    startMonth = Month.valueOf(userStartMonth.toUpperCase()).getValue();
-                }
-                int endMonth = 0;
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    endMonth = Month.valueOf(currentMonth.toUpperCase()).getValue();
-                }
-
-                // Create LocalDate objects for the start and end dates
-                LocalDate startDate = null;
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                    startDate = LocalDate.of(startYear, startMonth, 1);
-                }
-                LocalDate endDate = null;
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                    endDate = LocalDate.of(endYear, endMonth, 1);
-                }
-
-                // Iterate over the months between the start and end dates
-                YearMonth currentMonthYear = null;
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    currentMonthYear = YearMonth.from(startDate);
-                }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    while (!currentMonthYear.isAfter(YearMonth.from(endDate))) {
-                        String monthYearString = currentMonthYear.format(MONTH_YEAR_FORMATTER);
-                        userMonths.add(monthYearString);
-
-                        // Move to the next month
-                        currentMonthYear = currentMonthYear.plusMonths(1);
-                    }
-                }
-
-                return userMonths;
-            }
-
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {
                 // Handle any errors that occur during the database operation
@@ -355,27 +306,6 @@ public class GroupUserProfileActivity extends AppCompatActivity {
     private void actionBar() {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true); // Enable the back button in the action bar
-    }
-
-    private String getCurrentMonth() {
-        // Get the current month
-        Calendar calendar = Calendar.getInstance();
-        int month = calendar.get(Calendar.MONTH);
-
-        // Create an array of month names
-        String[] monthNames = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
-
-        // Return the current month name
-        return monthNames[month];
-    }
-
-    private String getCurrentYear() {
-        // Get the current year
-        Calendar calendar = Calendar.getInstance();
-        int year = calendar.get(Calendar.YEAR);
-
-        // Return the current year as a string
-        return String.valueOf(year);
     }
 
     private void showDialog() {

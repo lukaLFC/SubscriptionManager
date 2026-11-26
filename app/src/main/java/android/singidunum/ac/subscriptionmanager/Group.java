@@ -1,5 +1,6 @@
 package android.singidunum.ac.subscriptionmanager;
 
+import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.Exclude;
 import com.google.firebase.database.IgnoreExtraProperties;
 
@@ -16,27 +17,60 @@ public class Group {
     private Integer maxPeople;
     private Map<String, GroupUser> groupUsers;
     private Map<String, Boolean> adminHasSeen;
-    private String groupStartYear;
-    private String groupStartMonth;
+    // Start date as epoch milliseconds (00:00 UTC). See AppDates.
+    private Long groupStartDate;
+
+    // Old string format. Only ever read (setters), never written (no getters), so existing
+    // data keeps working until it is migrated by migrateLegacyDates().
+    private String legacyStartMonth;
+    private String legacyStartYear;
 
     public Integer getPrice() {
         return price;
     }
 
-    public String getGroupStartYear() {
-        return groupStartYear;
+    public Long getGroupStartDate() {
+        return groupStartDate;
     }
 
-    public void setGroupStartYear(String groupStartYear) {
-        this.groupStartYear = groupStartYear;
+    public void setGroupStartDate(Long groupStartDate) {
+        this.groupStartDate = groupStartDate;
     }
 
-    public String getGroupStartMonth() {
-        return groupStartMonth;
-    }
-
+    /** @deprecated Read-only: old "groupStartMonth" string, e.g. "January". */
+    @Deprecated
     public void setGroupStartMonth(String groupStartMonth) {
-        this.groupStartMonth = groupStartMonth;
+        this.legacyStartMonth = groupStartMonth;
+    }
+
+    /** @deprecated Read-only: old "groupStartYear" string, e.g. "2026". */
+    @Deprecated
+    public void setGroupStartYear(String groupStartYear) {
+        this.legacyStartYear = groupStartYear;
+    }
+
+    /** The start date, falling back to the old month/year strings for records not yet migrated. */
+    @Exclude
+    public Long resolveStartDate() {
+        if (groupStartDate != null) return groupStartDate;
+        return AppDates.fromLegacy(legacyStartMonth, legacyStartYear);
+    }
+
+    /**
+     * One-time upgrade of a record that still has the old groupStartMonth / groupStartYear strings:
+     * writes groupStartDate and removes the two old keys. Does nothing for migrated records.
+     */
+    @Exclude
+    public void migrateLegacyDates(DatabaseReference groupRef) {
+        if (legacyStartMonth == null && legacyStartYear == null) return;
+        Map<String, Object> update = new HashMap<>();
+        Long resolved = resolveStartDate();
+        if (resolved != null) update.put("groupStartDate", resolved);
+        update.put("groupStartMonth", null);
+        update.put("groupStartYear", null);
+        groupRef.updateChildren(update);
+        legacyStartMonth = null;
+        legacyStartYear = null;
     }
 
     public void setPrice(Integer price) {
@@ -58,8 +92,6 @@ public class Group {
         this.status = status;
         this.price = 0;
         this.maxPeople = 0;
-        this.groupStartYear = "";
-        this.groupStartMonth = "";
         this.groupUsers = new HashMap<>();
         this.adminHasSeen = new HashMap<>();
     }

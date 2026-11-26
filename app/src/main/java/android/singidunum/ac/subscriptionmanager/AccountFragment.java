@@ -103,13 +103,19 @@ public class AccountFragment extends Fragment {
                         textViewAccountEmail.setText(email);
                     }
 
-                    // Check if the user has a profile image URL
-                    if (!dataSnapshot.child("profileImageUrl").getValue(String.class).isEmpty()) {
-                        String profileImageUrl = dataSnapshot.child("profileImageUrl").getValue(String.class);
-                        // Load the image using Picasso
+                    // Load the profile image (if any). fit() + centerCrop() scales it to the avatar
+                    // and fills the circle without stretching or loading the full-size bitmap.
+                    String profileImageUrl = dataSnapshot.child("profileImageUrl").getValue(String.class);
+                    if (profileImageUrl != null && !profileImageUrl.isEmpty()) {
                         Picasso.get()
                                 .load(profileImageUrl)
+                                .placeholder(R.drawable.ic_avatar_placeholder)
+                                .error(R.drawable.ic_avatar_placeholder)
+                                .fit()
+                                .centerCrop()
                                 .into(imageViewProfileImage);
+                    } else {
+                        imageViewProfileImage.setImageResource(R.drawable.ic_avatar_placeholder);
                     }
                 }
             }

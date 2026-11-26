@@ -160,7 +160,9 @@ public class ViewGroupActivity extends AppCompatActivity {
                 Group group = dataSnapshot.getValue(Group.class);
                 if (group != null) {
                     toolbar.setTitle(group.getGroupName());
-                    TextViewGroupStartDate.setText(group.getGroupStartMonth() + " " + group.getGroupStartYear());
+                    group.migrateLegacyDates(dataSnapshot.getRef());
+                    Long startDate = group.resolveStartDate();
+                    TextViewGroupStartDate.setText(startDate != null ? AppDates.format(startDate) : getString(R.string.not_set));
                     if(group.getPrice() != null)
                         TextViewGroupPrice.setText(group.getPrice().toString() + " din");
                     if(group.getMaxPeople() != null)
@@ -195,6 +197,7 @@ public class ViewGroupActivity extends AppCompatActivity {
                     for (DataSnapshot childSnapshot : dataSnapshot.getChildren()) {
                         GroupUser groupUser = childSnapshot.getValue(GroupUser.class);
                         if (groupUser != null) {
+                            groupUser.migrateLegacyDates(childSnapshot.getRef());
                             groupUsers.add(groupUser);
                         }
                     }

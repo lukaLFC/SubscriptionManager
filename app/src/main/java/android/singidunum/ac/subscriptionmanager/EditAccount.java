@@ -108,11 +108,14 @@ public class EditAccount extends AppCompatActivity {
                         EditTextEmail.setText(email);
 
                         // Check if the user has a profile image URL
-                        if (!dataSnapshot.child("profileImageUrl").getValue(String.class).isEmpty()) {
-                            String profileImageUrl = dataSnapshot.child("profileImageUrl").getValue(String.class);
-                            // Load the image using Picasso
+                        String profileImageUrl = dataSnapshot.child("profileImageUrl").getValue(String.class);
+                        if (profileImageUrl != null && !profileImageUrl.isEmpty()) {
                             Picasso.get()
                                     .load(profileImageUrl)
+                                    .placeholder(R.drawable.ic_avatar_placeholder)
+                                    .error(R.drawable.ic_avatar_placeholder)
+                                    .fit()
+                                    .centerCrop()
                                     .into(ImageViewProfileImage);
                         }
                     }
@@ -179,7 +182,7 @@ public class EditAccount extends AppCompatActivity {
 
         if (requestCode == PICK_IMAGE_REQUEST && resultCode == RESULT_OK && data != null && data.getData() != null) {
             imageUri = data.getData();
-            Picasso.get().load(imageUri).into(ImageViewProfileImage);
+            Picasso.get().load(imageUri).fit().centerCrop().into(ImageViewProfileImage);
         }
     }
 

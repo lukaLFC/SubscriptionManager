@@ -1,23 +1,28 @@
 package android.singidunum.ac.subscriptionmanager;
 
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.Exclude;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class GroupUser {
     private String name;
-    private String userStartMonth;
-    private String userStartYear;
+    // Start date as epoch milliseconds (00:00 UTC). See AppDates.
+    private Long userStartDate;
+    // Old string format, read-only (see Group).
+    private String legacyStartMonth;
+    private String legacyStartYear;
     private List<String> monthsPaid;
     private Integer totalMoneyGiven;
     private Integer totalMoneyOwed;
     private Integer tempMoneyGiven;
     private String uid;
 
-    public GroupUser(String name, String userStartMonth, String userStartYear, List<String> monthsPaid, Integer totalMoneyGiven, Integer totalMoneyOwed, Integer tempMoneyGiven, String uid) {
+    public GroupUser(String name, Long userStartDate, List<String> monthsPaid, Integer totalMoneyGiven, Integer totalMoneyOwed, Integer tempMoneyGiven, String uid) {
         this.name = name;
-        this.userStartMonth = userStartMonth;
-        this.userStartYear = userStartYear;
+        this.userStartDate = userStartDate;
         this.monthsPaid = monthsPaid;
         this.totalMoneyGiven = totalMoneyGiven;
         this.totalMoneyOwed = totalMoneyOwed;
@@ -25,10 +30,9 @@ public class GroupUser {
         this.uid = uid;
     }
 
-    public GroupUser(String name, String userStartMonth, String userStartYear, String uid) {
+    public GroupUser(String name, Long userStartDate, String uid) {
         this.name = name;
-        this.userStartMonth = userStartMonth;
-        this.userStartYear = userStartYear;
+        this.userStartDate = userStartDate;
         this.uid = uid;
         this.totalMoneyGiven = 0;
     }
@@ -46,12 +50,45 @@ public class GroupUser {
         // Default constructor required for Firebase
     }
 
-    public String getUserStartYear() {
-        return userStartYear;
+    public Long getUserStartDate() {
+        return userStartDate;
     }
 
+    public void setUserStartDate(Long userStartDate) {
+        this.userStartDate = userStartDate;
+    }
+
+    /** @deprecated Read-only: old "userStartYear" string, e.g. "2026". */
+    @Deprecated
     public void setUserStartYear(String userStartYear) {
-        this.userStartYear = userStartYear;
+        this.legacyStartYear = userStartYear;
+    }
+
+    /** @deprecated Read-only: old "userStartMonth" string, e.g. "January". */
+    @Deprecated
+    public void setUserStartMonth(String userStartMonth) {
+        this.legacyStartMonth = userStartMonth;
+    }
+
+    /** The start date, falling back to the old month/year strings for records not yet migrated. */
+    @Exclude
+    public Long resolveStartDate() {
+        if (userStartDate != null) return userStartDate;
+        return AppDates.fromLegacy(legacyStartMonth, legacyStartYear);
+    }
+
+    /** One-time upgrade of a record that still has userStartMonth / userStartYear strings. */
+    @Exclude
+    public void migrateLegacyDates(DatabaseReference memberRef) {
+        if (legacyStartMonth == null && legacyStartYear == null) return;
+        Map<String, Object> update = new HashMap<>();
+        Long resolved = resolveStartDate();
+        if (resolved != null) update.put("userStartDate", resolved);
+        update.put("userStartMonth", null);
+        update.put("userStartYear", null);
+        memberRef.updateChildren(update);
+        legacyStartMonth = null;
+        legacyStartYear = null;
     }
 
     public String getName() {
@@ -60,14 +97,6 @@ public class GroupUser {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public String getUserStartMonth() {
-        return userStartMonth;
-    }
-
-    public void setUserStartMonth(String userStartMonth) {
-        this.userStartMonth = userStartMonth;
     }
 
     public List<String> getMonthsPaid() {
@@ -106,7 +135,7 @@ public class GroupUser {
     public Map<String, Object> toMap() {
         Map<String, Object> map = new HashMap<>();
         map.put("name", name);
-        map.put("startMonth", userStartMonth);
+        map.put("userStartDate", userStartDate);
         map.put("monthsPaid", monthsPaid);
         map.put("totalMoneyGiven", totalMoneyGiven);
         map.put("totalMoneyOwed", totalMoneyOwed);

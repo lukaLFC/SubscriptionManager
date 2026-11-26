@@ -72,6 +72,8 @@ public class GroupsFragment extends Fragment {
                 for (DataSnapshot groupSnapshot : dataSnapshot.getChildren()) {
                     Group group = groupSnapshot.getValue(Group.class);
                     if (group != null) {
+                        // Upgrade old month/year strings to a real date (no-op once migrated)
+                        group.migrateLegacyDates(groupSnapshot.getRef());
                         createCardView(group);
                     }
                 }

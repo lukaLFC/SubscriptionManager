@@ -14,6 +14,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import com.google.android.material.textfield.TextInputLayout;
+
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
@@ -33,6 +35,9 @@ public class EditGroupActivity extends AppCompatActivity {
     EditText EditTextGroupAdmin;
     EditText EditTextGroupPrice;
     EditText EditTextGroupStartDate;
+    TextInputLayout InputLayoutGroupStartDate;
+    // Chosen start date (epoch millis, 00:00 UTC); null = not set
+    Long groupStartDate;
     EditText EditTextGroupMaxPeople;
     Button ButtonAddUser;
     Button ButtonSave;
@@ -67,6 +72,7 @@ public class EditGroupActivity extends AppCompatActivity {
         EditTextGroupName = findViewById(R.id.et_group_name_eg);
         EditTextGroupAdmin = findViewById(R.id.et_group_admin_eg);
         EditTextGroupStartDate = findViewById(R.id.et_group_start_date_eg);
+        InputLayoutGroupStartDate = findViewById(R.id.til_group_start_date_eg);
         EditTextGroupPrice = findViewById(R.id.et_group_price_eg);
         EditTextGroupMaxPeople = findViewById(R.id.et_group_max_people_eg);
         ButtonAddUser = findViewById(R.id.btn_add_user);
@@ -87,8 +93,10 @@ public class EditGroupActivity extends AppCompatActivity {
                 Group group = dataSnapshot.getValue(Group.class);
                 if (group != null) {
                         EditTextGroupName.setText(group.getGroupName());
-                        if(!group.getGroupStartMonth().equals(""))
-                            EditTextGroupStartDate.setText(group.getGroupStartMonth() + " " + group.getGroupStartYear());
+                        group.migrateLegacyDates(dataSnapshot.getRef());
+                        groupStartDate = group.resolveStartDate();
+                        AppDates.attachPicker(EditGroupActivity.this, InputLayoutGroupStartDate, EditTextGroupStartDate,
+                                groupStartDate, picked -> groupStartDate = picked);
                         fetchAdminDetails(group.getAdminId());
                         EditTextGroupPrice.setText(group.getPrice().toString());
                         EditTextGroupMaxPeople.setText(group.getMaxPeople().toString());
@@ -155,11 +163,6 @@ public class EditGroupActivity extends AppCompatActivity {
                 Integer groupMaxPeople;
                 Integer groupPrice;
 
-                // TODO napravi bolju logiku za odabir datuma grupe
-                String[] words = EditTextGroupStartDate.getText().toString().split(" ");
-                String groupStartMonth = words[0].trim();
-                String groupStartYear = words[1].trim();
-
                 HashMap Group = new HashMap();
 
                 if(Integer.parseInt(String.valueOf(EditTextGroupMaxPeople.getText())) < 9){
@@ -168,8 +171,10 @@ public class EditGroupActivity extends AppCompatActivity {
                     Group.put("groupName", groupName);
                     Group.put("maxPeople", groupMaxPeople);
                     Group.put("price", groupPrice);
-                    Group.put("groupStartYear", groupStartYear);
-                    Group.put("groupStartMonth", groupStartMonth);
+                    Group.put("groupStartDate", groupStartDate);
+                    // Drop the old string fields if this record still has them
+                    Group.put("groupStartYear", null);
+                    Group.put("groupStartMonth", null);
                 }else{
                     Toast.makeText(EditGroupActivity.this, "The maximum number of people is higher than 8!", Toast.LENGTH_LONG).show();
                 }
@@ -223,42 +228,47 @@ public class EditGroupActivity extends AppCompatActivity {
 
         EditText etUserName = view.findViewById(R.id.et_user_name);
         EditText etStartDate = view.findViewById(R.id.et_start_date);
+        TextInputLayout tilUserName = view.findViewById(R.id.til_user_name);
+        TextInputLayout tilStartDate = view.findViewById(R.id.til_start_date);
 
-        builder.setPositiveButton(R.string.add, new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                String userName = etUserName.getText().toString();
+        // The start date is chosen with a date picker and defaults to today
+        final long[] userStartDate = {AppDates.today()};
+        AppDates.attachPicker(EditGroupActivity.this, tilStartDate, etStartDate,
+                userStartDate[0], picked -> userStartDate[0] = picked);
 
-                // TODO napravi bolju logiku za odabir datuma usera
-                String[] words = etStartDate.getText().toString().split(" ");
-                String userStartMonth = words[0].trim();
-                String userStartYear = words[1].trim();
-
-                String groupUid = getIntent().getStringExtra("uid");
-                DatabaseReference groupUsersRef = db.getReference("groupUsers").child(groupUid);
-
-                // Push a new groupUser instance to generate a unique key
-                DatabaseReference newGroupUserRef = groupUsersRef.push();
-                String groupUserUid = newGroupUserRef.getKey();
-
-                GroupUser groupUser = new GroupUser(userName, userStartMonth, userStartYear, groupUserUid);
-
-                newGroupUserRef.setValue(groupUser)
-                        .addOnCompleteListener(new OnCompleteListener<Void>() {
-                            @Override
-                            public void onComplete(@NonNull Task<Void> task) {
-                                if (task.isSuccessful()) {
-                                    Toast.makeText(EditGroupActivity.this, "User added successfully", Toast.LENGTH_SHORT).show();
-                                } else {
-                                    Toast.makeText(EditGroupActivity.this, "Failed to add user", Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                        });
-            }
-        });
-
+        builder.setPositiveButton(R.string.add, null); // set below so the dialog stays open on invalid input
         builder.setNegativeButton(R.string.cancel, null);
 
-        builder.create().show();
+        androidx.appcompat.app.AlertDialog dialog = builder.create();
+        dialog.show();
+        dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String userName = etUserName.getText().toString().trim();
+            if (userName.isEmpty()) {
+                tilUserName.setError(getString(R.string.error_name_required));
+                return;
+            }
+
+            String groupUid = getIntent().getStringExtra("uid");
+            DatabaseReference groupUsersRef = db.getReference("groupUsers").child(groupUid);
+
+            // Push a new groupUser instance to generate a unique key
+            DatabaseReference newGroupUserRef = groupUsersRef.push();
+            String groupUserUid = newGroupUserRef.getKey();
+
+            GroupUser groupUser = new GroupUser(userName, userStartDate[0], groupUserUid);
+
+            newGroupUserRef.setValue(groupUser)
+                    .addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task) {
+                            if (task.isSuccessful()) {
+                                Toast.makeText(EditGroupActivity.this, "User added successfully", Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(EditGroupActivity.this, "Failed to add user", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    });
+            dialog.dismiss();
+        });
     }
 }

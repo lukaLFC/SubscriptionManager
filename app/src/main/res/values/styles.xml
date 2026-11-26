@@ -1,5 +1,11 @@
 <resources>
 
+    <!-- Main screen: the system navigation bar sits right under the M3 navigation bar,
+         so it takes that bar's color (surface container). -->
+    <style name="Theme.SubscriptionManager.Main" parent="Theme.SubscriptionManager">
+        <item name="android:navigationBarColor">?attr/colorSurfaceContainer</item>
+    </style>
+
     <!-- Type: every text style comes from the M3 type scale, never from a literal size. -->
     <style name="TextAppearance.SubscriptionManager.DetailLabel" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:textColor">?attr/colorPrimary</item>

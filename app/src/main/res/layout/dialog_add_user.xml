@@ -9,6 +9,7 @@
     android:paddingEnd="?attr/dialogPreferredPadding">
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_user_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/member_name">
@@ -22,17 +23,21 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_start_date"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/spacing_m"
-        android:hint="@string/start_month"
-        app:helperText="@string/start_month_helper">
+        android:hint="@string/start_date"
+        app:endIconContentDescription="@string/choose_date"
+        app:endIconDrawable="@drawable/ic_baseline_calendar_today_24"
+        app:endIconMode="custom">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_start_date"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textCapWords" />
+            android:focusable="false"
+            android:inputType="none" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
