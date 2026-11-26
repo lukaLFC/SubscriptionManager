@@ -46,7 +46,10 @@
                     android:id="@+id/tv_group_user_member_since"
                     style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -78,7 +81,10 @@
                     android:layout_marginTop="@dimen/spacing_m"
                     android:text="@string/show_more" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -110,7 +116,10 @@
                     android:layout_marginTop="@dimen/spacing_m"
                     android:text="@string/show_more" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -130,7 +139,10 @@
                     android:id="@+id/tv_group_user_balance"
                     style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 

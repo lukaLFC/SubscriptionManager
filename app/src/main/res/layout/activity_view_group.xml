@@ -46,7 +46,10 @@
                     android:id="@+id/tv_group_admin"
                     style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -66,7 +69,10 @@
                     android:id="@+id/tv_group_start_date"
                     style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -86,7 +92,10 @@
                     android:id="@+id/tv_group_price"
                     style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -106,7 +115,10 @@
                     android:id="@+id/tv_max_people"
                     style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -129,7 +141,10 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 

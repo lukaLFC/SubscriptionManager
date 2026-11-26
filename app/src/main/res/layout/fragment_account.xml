@@ -69,7 +69,10 @@
                     style="@style/Widget.SubscriptionManager.DetailValue"
                     tools:text="Luka" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -90,7 +93,10 @@
                     style="@style/Widget.SubscriptionManager.DetailValue"
                     tools:text="Ilić" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -111,7 +117,10 @@
                     style="@style/Widget.SubscriptionManager.DetailValue"
                     tools:text="lukaLFC" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
@@ -132,7 +141,10 @@
                     style="@style/Widget.SubscriptionManager.DetailValue"
                     tools:text="name@example.com" />
 
-                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
+                <com.google.android.material.divider.MaterialDivider
+                    style="@style/Widget.SubscriptionManager.DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
             </LinearLayout>
 
