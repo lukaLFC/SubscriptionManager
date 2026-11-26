@@ -1,0 +1,37 @@
+<resources>
+
+    <!-- Type: every text style comes from the M3 type scale, never from a literal size. -->
+    <style name="TextAppearance.SubscriptionManager.DetailLabel" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.SubscriptionManager.DetailValue" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Detail rows (label above value, used on the account / group / member screens). -->
+    <style name="Widget.SubscriptionManager.DetailLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.SubscriptionManager.DetailLabel</item>
+    </style>
+
+    <style name="Widget.SubscriptionManager.DetailValue" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_xs</item>
+        <item name="android:textAppearance">@style/TextAppearance.SubscriptionManager.DetailValue</item>
+    </style>
+
+    <style name="Widget.SubscriptionManager.DetailDivider" parent="Widget.Material3.MaterialDivider">
+        <item name="android:layout_marginTop">@dimen/spacing_s</item>
+    </style>
+
+    <!-- Destructive action (log out): tonal button on the error container. -->
+    <style name="Widget.SubscriptionManager.Button.Destructive" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">?attr/colorErrorContainer</item>
+        <item name="android:textColor">?attr/colorOnErrorContainer</item>
+        <item name="iconTint">?attr/colorOnErrorContainer</item>
+    </style>
+
+</resources>

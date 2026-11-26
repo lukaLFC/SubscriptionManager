@@ -1,17 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/bn_notification_group"
-        android:title="Notifications"
-        android:icon="@drawable/ic_baseline_notifications_24" />
+        android:icon="@drawable/ic_baseline_notifications_24"
+        android:title="@string/nav_notifications" />
 
     <item
         android:id="@+id/bn_groups"
-        android:title="Groups"
-        android:icon="@drawable/ic_baseline_groups_24" />
+        android:icon="@drawable/ic_baseline_groups_24"
+        android:title="@string/nav_groups" />
 
     <item
         android:id="@+id/bn_account"
-        android:title="Account"
-        android:icon="@drawable/ic_baseline_person_24" />
+        android:icon="@drawable/ic_baseline_person_24"
+        android:title="@string/nav_account" />
 </menu>

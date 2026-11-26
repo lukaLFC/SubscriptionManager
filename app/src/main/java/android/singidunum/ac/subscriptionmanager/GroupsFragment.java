@@ -1,20 +1,21 @@
 package android.singidunum.ac.subscriptionmanager;
 
-import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -26,7 +27,7 @@ import com.google.firebase.database.ValueEventListener;
 
 public class GroupsFragment extends Fragment {
 
-    Button buttonAddGroup;
+    ExtendedFloatingActionButton buttonAddGroup;
     AlertDialog dialog;
     LinearLayout layout;
     FirebaseAuth mAuth;
@@ -85,7 +86,7 @@ public class GroupsFragment extends Fragment {
 
     private void createCardView(Group group) {
         // Inflate the card view layout
-        View cardView = getLayoutInflater().inflate(R.layout.cardview, null);
+        View cardView = getLayoutInflater().inflate(R.layout.cardview, layout, false);
 
         // Set the group name on the card view
         TextView groupName = cardView.findViewById(R.id.tv_group_name);
@@ -115,29 +116,24 @@ public class GroupsFragment extends Fragment {
         });
     }
     private void buildDialog(){
-        AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext());
         View view = getLayoutInflater().inflate(R.layout.dialog_add_group, null);
 
         EditText editGroupName = view.findViewById(R.id.et_group_name);
 
         builder.setView(view);
-        builder.setTitle("Enter the name of your group:")
-                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+        builder.setTitle(R.string.dialog_add_group_title)
+                .setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         addCard(editGroupName.getText().toString());
                     }
                 })
-                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-
-                    }
-                });
+                .setNegativeButton(R.string.cancel, null);
         dialog = builder.create();
     }
     void addCard(String name) {
-        View view = getLayoutInflater().inflate(R.layout.cardview, null);
+        View view = getLayoutInflater().inflate(R.layout.cardview, layout, false);
         TextView groupName = view.findViewById(R.id.tv_group_name);
 
         groupName.setText(name);

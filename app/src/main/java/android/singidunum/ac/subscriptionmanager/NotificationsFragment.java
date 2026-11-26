@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.cardview.widget.CardView;
+import com.google.android.material.card.MaterialCardView;
 import androidx.fragment.app.Fragment;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -103,7 +103,7 @@ public class NotificationsFragment extends Fragment {
                                 Boolean value = entry.getValue();
                                 if (!value) {
                                     // for each month that is not yet clicked by the user (that is false) => create a cardViewNotification
-                                    CardView cardView = createCardView(group, key); // NETFLIX has some users that haven't payed for JUNE!
+                                    MaterialCardView cardView = createCardView(group, key); // NETFLIX has some users that haven't payed for JUNE!
                                     container.addView(cardView);
                                 }
                             }
@@ -119,10 +119,10 @@ public class NotificationsFragment extends Fragment {
         });
     }
 
-    private CardView createCardView(Group group, String month) {
+    private MaterialCardView createCardView(Group group, String month) {
         // Inflate the card view layout
         LayoutInflater inflater = LayoutInflater.from(getContext());
-        CardView cardView = (CardView) inflater.inflate(R.layout.cardview_notifications, container, false);
+        MaterialCardView cardView = (MaterialCardView) inflater.inflate(R.layout.cardview_notifications, container, false);
 
         TextView groupInfo = cardView.findViewById(R.id.tv_group_info);
         groupInfo.setText(group.getGroupName() + " has some users that haven't payed the fee for " + month + "!");

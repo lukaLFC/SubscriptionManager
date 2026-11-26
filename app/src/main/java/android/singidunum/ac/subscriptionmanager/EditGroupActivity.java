@@ -10,7 +10,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
@@ -216,15 +216,15 @@ public class EditGroupActivity extends AppCompatActivity {
         });
     }
     private void showDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(EditGroupActivity.this);
-        builder.setTitle("Add User");
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(EditGroupActivity.this);
+        builder.setTitle(R.string.dialog_add_user_title);
         View view = LayoutInflater.from(EditGroupActivity.this).inflate(R.layout.dialog_add_user, null);
         builder.setView(view);
 
         EditText etUserName = view.findViewById(R.id.et_user_name);
         EditText etStartDate = view.findViewById(R.id.et_start_date);
 
-        builder.setPositiveButton("Add", new DialogInterface.OnClickListener() {
+        builder.setPositiveButton(R.string.add, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 String userName = etUserName.getText().toString();
@@ -257,12 +257,7 @@ public class EditGroupActivity extends AppCompatActivity {
             }
         });
 
-        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                dialog.dismiss();
-            }
-        });
+        builder.setNegativeButton(R.string.cancel, null);
 
         builder.create().show();
     }

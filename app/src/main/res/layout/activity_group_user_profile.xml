@@ -4,18 +4,20 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/dirty_white"
     android:orientation="vertical"
     tools:context=".GroupUserProfileActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/tb_group_user_name"
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:elevation="4dp"
-        android:theme="@style/ThemeOverlay.AppCompat.ActionBar"
-        app:title="@string/group_user_details" />
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/tb_group_user_name"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/group_user_details" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
         android:id="@+id/sv_view_group_user"
@@ -24,176 +26,122 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/dirty_white"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/spacing_l">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_s"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:text="Member since"
-                    android:textColor="@color/light_blue"
-                    android:textSize="20sp" />
+                    style="@style/Widget.SubscriptionManager.DetailLabel"
+                    android:text="@string/member_since" />
 
                 <TextView
                     android:id="@+id/tv_group_user_member_since"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:textColor="@color/black"
-                    android:textSize="25sp" />
+                    style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginRight="20dp"
-                    android:background="@color/light_blue" />
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_m"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:text="Months paid"
-                    android:textColor="@color/light_blue"
-                    android:textSize="20sp" />
+                    style="@style/Widget.SubscriptionManager.DetailLabel"
+                    android:text="@string/months_paid" />
 
+                <!-- Cards are added dynamically -->
                 <LinearLayout
                     android:id="@+id/months_payed_container"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical" />
 
-                    <!-- Placeholder for dynamically added CardViews -->
-
-                </LinearLayout>
-
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_months_payed"
+                    style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:background="@drawable/button_agree_drawable"
-                    android:backgroundTint="@color/deep_blue"
-                    android:text="Show more"
-                    android:layout_gravity="center"
-                    android:textColor="@color/dirty_white"/>
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/spacing_m"
+                    android:text="@string/show_more" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginRight="20dp"
-                    android:background="@color/light_blue" />
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_m"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:text="Months not paid"
-                    android:textColor="@color/light_blue"
-                    android:textSize="20sp" />
+                    style="@style/Widget.SubscriptionManager.DetailLabel"
+                    android:text="@string/months_not_paid" />
 
+                <!-- Cards are added dynamically -->
                 <LinearLayout
                     android:id="@+id/months_not_payed_container"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical" />
 
-                    <!-- Placeholder for dynamically added CardViews -->
-
-                </LinearLayout>
-
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_months_not_payed"
+                    style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="15dp"
-                    android:background="@drawable/button_agree_drawable"
-                    android:backgroundTint="@color/deep_blue"
-                    android:text="Show more"
-                    android:layout_gravity="center"
-                    android:textColor="@color/dirty_white"/>
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/spacing_m"
+                    android:text="@string/show_more" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginRight="20dp"
-                    android:background="@color/light_blue" />
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_m"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:text="@string/balance"
-                    android:textColor="@color/light_blue"
-                    android:textSize="20sp" />
+                    style="@style/Widget.SubscriptionManager.DetailLabel"
+                    android:text="@string/balance" />
 
                 <TextView
                     android:id="@+id/tv_group_user_balance"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:textColor="@color/black"
-                    android:textSize="25sp" />
+                    style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginRight="20dp"
-                    android:background="@color/light_blue" />
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
 
             </LinearLayout>
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_group_user_add_payment"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:background="@drawable/button_agree_drawable"
-                android:backgroundTint="@color/deep_blue"
-                android:text="@string/add_payment"
-                android:layout_gravity="center"
-                android:textColor="@color/dirty_white"/>
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_l"
+                android:text="@string/add_payment" />
 
         </LinearLayout>
 

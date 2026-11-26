@@ -4,18 +4,20 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/dirty_white"
     android:orientation="vertical"
     tools:context=".ViewGroupActivity">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/tb_group"
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:elevation="4dp"
-        android:theme="@style/ThemeOverlay.AppCompat.ActionBar"
-        app:title="@string/group_details" />
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/tb_group"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/group_details" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
         android:id="@+id/sv_view_group"
@@ -24,173 +26,110 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/dirty_white"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/spacing_l">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_s"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:text="@string/group_admin"
-                    android:textColor="@color/light_blue"
-                    android:textSize="20sp" />
+                    style="@style/Widget.SubscriptionManager.DetailLabel"
+                    android:text="@string/group_admin" />
 
                 <TextView
                     android:id="@+id/tv_group_admin"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:textColor="@color/black"
-                    android:textSize="25sp" />
+                    style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginRight="20dp"
-                    android:background="@color/light_blue" />
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_m"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:text="@string/group_start_date"
-                    android:textColor="@color/light_blue"
-                    android:textSize="20sp" />
+                    style="@style/Widget.SubscriptionManager.DetailLabel"
+                    android:text="@string/group_start_date" />
 
                 <TextView
                     android:id="@+id/tv_group_start_date"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:textColor="@color/black"
-                    android:textSize="25sp" />
+                    style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginRight="20dp"
-                    android:background="@color/light_blue" />
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_m"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:text="@string/price_per_person"
-                    android:textColor="@color/light_blue"
-                    android:textSize="20sp" />
+                    style="@style/Widget.SubscriptionManager.DetailLabel"
+                    android:text="@string/price_per_person" />
 
                 <TextView
                     android:id="@+id/tv_group_price"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:textColor="@color/black"
-                    android:textSize="25sp" />
+                    style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginRight="20dp"
-                    android:background="@color/light_blue" />
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_m"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:text="@string/maximum_number_of_people"
-                    android:textColor="@color/light_blue"
-                    android:textSize="20sp" />
+                    style="@style/Widget.SubscriptionManager.DetailLabel"
+                    android:text="@string/maximum_number_of_people" />
 
                 <TextView
                     android:id="@+id/tv_max_people"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:textColor="@color/black"
-                    android:textSize="25sp" />
+                    style="@style/Widget.SubscriptionManager.DetailValue" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginRight="20dp"
-                    android:background="@color/light_blue" />
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginEnd="@dimen/screen_margin"
+                android:layout_marginTop="@dimen/spacing_m"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="20dp"
-                    android:text="@string/people"
-                    android:textColor="@color/light_blue"
-                    android:textSize="20sp" />
+                    style="@style/Widget.SubscriptionManager.DetailLabel"
+                    android:text="@string/people" />
 
+                <!-- Cards are added dynamically -->
                 <LinearLayout
                     android:id="@+id/people_container"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical" />
 
-                    <!-- Placeholder for dynamically added CardViews -->
-
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginRight="20dp"
-                    android:background="@color/light_blue" />
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.SubscriptionManager.DetailDivider" />
 
             </LinearLayout>
 

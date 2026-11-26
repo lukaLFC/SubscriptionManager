@@ -13,10 +13,10 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.cardview.widget.CardView;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -109,22 +109,17 @@ public class ViewGroupActivity extends AppCompatActivity {
             finish();
             return true;
         }else if (item.getItemId() == R.id.menu_delete) {
-            AlertDialog.Builder builder = new AlertDialog.Builder(this);
-            builder.setTitle("Confirm Deletion");
-            builder.setMessage("Are you sure you want to delete this group?");
-            builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
+            builder.setTitle(R.string.dialog_delete_group_title);
+            builder.setMessage(R.string.dialog_delete_group_message);
+            builder.setPositiveButton(R.string.delete, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     // User confirmed the deletion, proceed with deleting the group
                     deleteGroup(groupUid);
                 }
             });
-            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    // User canceled the deletion, do nothing
-                }
-            });
+            builder.setNegativeButton(R.string.cancel, null);
             builder.show();
             return true;
         }
@@ -210,7 +205,7 @@ public class ViewGroupActivity extends AppCompatActivity {
 
                 // Iterate over the groupUsers list and create a CardView for each user
                 for (GroupUser user : groupUsers) {
-                    CardView cardView = createCardView(user.getName(), user.getUid());
+                    MaterialCardView cardView = createCardView(user.getName(), user.getUid());
                     container.addView(cardView);
                 }
             }
@@ -222,10 +217,10 @@ public class ViewGroupActivity extends AppCompatActivity {
         });
     }
 
-    private CardView createCardView(String userName, String groupUserUid) {
+    private MaterialCardView createCardView(String userName, String groupUserUid) {
         // Create a new CardView
         LayoutInflater inflater = LayoutInflater.from(this);
-        CardView cardView = (CardView) inflater.inflate(R.layout.cardview_user, container, false);
+        MaterialCardView cardView = (MaterialCardView) inflater.inflate(R.layout.cardview_user, container, false);
 
         TextView textViewUserName = cardView.findViewById(R.id.tv_user_name);
         textViewUserName.setText(userName);

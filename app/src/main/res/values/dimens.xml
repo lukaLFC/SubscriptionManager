@@ -1,0 +1,15 @@
+<resources>
+    <!-- Spacing scale (M3 uses a 4dp grid; 16dp is the compact-window margin). -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_s">8dp</dimen>
+    <dimen name="spacing_m">16dp</dimen>
+    <dimen name="spacing_l">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="logo_size">96dp</dimen>
+    <dimen name="avatar_size">96dp</dimen>
+    <dimen name="list_icon_size">40dp</dimen>
+    <!-- Keeps the last list item clear of the extended FAB. -->
+    <dimen name="fab_clearance">88dp</dimen>
+</resources>

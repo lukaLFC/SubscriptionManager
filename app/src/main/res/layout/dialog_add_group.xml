@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content"
+    android:paddingStart="?attr/dialogPreferredPadding"
+    android:paddingTop="@dimen/spacing_s"
+    android:paddingEnd="?attr/dialogPreferredPadding">
 
-    <RelativeLayout
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="10dp">
+        android:hint="@string/group_name">
 
-        <EditText
+        <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_group_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/group_name"
-            android:textSize="20sp"/>
+            android:inputType="textCapWords" />
 
-    </RelativeLayout>
+    </com.google.android.material.textfield.TextInputLayout>
 
-</RelativeLayout>
+</FrameLayout>

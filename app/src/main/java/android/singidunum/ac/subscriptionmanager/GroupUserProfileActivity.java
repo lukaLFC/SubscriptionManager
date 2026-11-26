@@ -18,10 +18,11 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.cardview.widget.CardView;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -107,22 +108,17 @@ public class GroupUserProfileActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.menu_group_user_delete) {
-            AlertDialog.Builder builder = new AlertDialog.Builder(this);
-            builder.setTitle("Confirm Deletion");
-            builder.setMessage("Are you sure you want to delete this group?");
-            builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this);
+            builder.setTitle(R.string.dialog_delete_member_title);
+            builder.setMessage(R.string.dialog_delete_member_message);
+            builder.setPositiveButton(R.string.delete, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
                     // User confirmed the deletion, proceed with deleting the group
                     deleteGroupUser(groupUid, groupUserUid);
                 }
             });
-            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    // User canceled the deletion, do nothing
-                }
-            });
+            builder.setNegativeButton(R.string.cancel, null);
             builder.show();
             return true;
         }
@@ -256,8 +252,7 @@ public class GroupUserProfileActivity extends AppCompatActivity {
                             ButtonGroupUserMonthsPayed.setText("Show less");
                             // Iterate over the groupUsers' monthsPayed
                             for (String userMonthPayed : userMonthsPayed) {
-                                CardView cardView = createMonthsCardView(userMonthPayed, containerMonthsPayed);
-                                cardView.setCardBackgroundColor(getResources().getColor(R.color.light_blue));
+                                MaterialCardView cardView = createMonthsCardView(userMonthPayed, containerMonthsPayed, true);
                                 containerMonthsPayed.addView(cardView);
                             }
                         } else {
@@ -274,8 +269,7 @@ public class GroupUserProfileActivity extends AppCompatActivity {
                             ButtonGroupUserMonthsNotPayed.setText("Show less");
                             // Iterate over the groupUsers' monthsPayed
                             for (String userMonthNotPayed : userMonthsNotPayed) {
-                                CardView cardView = createMonthsCardView(userMonthNotPayed, containerMonthsNotPayed);
-                                cardView.setCardBackgroundColor(getResources().getColor(R.color.pastel_red));
+                                MaterialCardView cardView = createMonthsCardView(userMonthNotPayed, containerMonthsNotPayed, false);
                                 containerMonthsNotPayed.addView(cardView);
                             }
                         } else {
@@ -336,12 +330,24 @@ public class GroupUserProfileActivity extends AppCompatActivity {
         });
     }
 
-    private CardView createMonthsCardView(String month, ViewGroup container) {
-        // Create a new CardView
+    /**
+     * Paid months use the secondary container colors, unpaid months the error container colors.
+     * Both come from the active theme, so they follow light/dark mode and dynamic color.
+     */
+    private MaterialCardView createMonthsCardView(String month, ViewGroup container, boolean paid) {
         LayoutInflater inflater = LayoutInflater.from(this);
-        CardView cardView = (CardView) inflater.inflate(R.layout.cardview_user_months, container, false);
+        MaterialCardView cardView = (MaterialCardView) inflater.inflate(R.layout.cardview_user_months, container, false);
         TextView textViewUserMonths = cardView.findViewById(R.id.tv_user_month);
         textViewUserMonths.setText(month);
+
+        int containerAttr = paid
+                ? com.google.android.material.R.attr.colorSecondaryContainer
+                : com.google.android.material.R.attr.colorErrorContainer;
+        int onContainerAttr = paid
+                ? com.google.android.material.R.attr.colorOnSecondaryContainer
+                : com.google.android.material.R.attr.colorOnErrorContainer;
+        cardView.setCardBackgroundColor(MaterialColors.getColor(cardView, containerAttr));
+        textViewUserMonths.setTextColor(MaterialColors.getColor(cardView, onContainerAttr));
 
         return cardView;
     }
@@ -373,14 +379,14 @@ public class GroupUserProfileActivity extends AppCompatActivity {
     }
 
     private void showDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(GroupUserProfileActivity.this);
-        builder.setTitle("Add new payment:");
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(GroupUserProfileActivity.this);
+        builder.setTitle(R.string.dialog_add_payment_title);
         View view = LayoutInflater.from(GroupUserProfileActivity.this).inflate(R.layout.dialog_add_payment, null);
         builder.setView(view);
 
         EditText EditTextPayment = view.findViewById(R.id.et_payment);
 
-        builder.setPositiveButton("Add", new DialogInterface.OnClickListener() {
+        builder.setPositiveButton(R.string.add, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 Integer payment = Integer.parseInt(EditTextPayment.getText().toString());
@@ -411,12 +417,7 @@ public class GroupUserProfileActivity extends AppCompatActivity {
             }
         });
 
-        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                dialog.dismiss();
-            }
-        });
+        builder.setNegativeButton(R.string.cancel, null);
 
         builder.create().show();
     }
