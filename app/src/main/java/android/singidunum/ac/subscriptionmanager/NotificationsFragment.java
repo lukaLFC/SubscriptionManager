@@ -124,8 +124,11 @@ public class NotificationsFragment extends Fragment {
         LayoutInflater inflater = LayoutInflater.from(getContext());
         MaterialCardView cardView = (MaterialCardView) inflater.inflate(R.layout.cardview_notifications, container, false);
 
-        TextView groupInfo = cardView.findViewById(R.id.tv_group_info);
-        groupInfo.setText(group.getGroupName() + " has some users that haven't payed the fee for " + month + "!");
+        TextView title = cardView.findViewById(R.id.tv_group_info);
+        title.setText(getString(R.string.unpaid_for_month, month));
+
+        TextView groupName = cardView.findViewById(R.id.tv_group_name);
+        groupName.setText(group.getGroupName());
 
         // Set an OnClickListener for the card view
         cardView.setOnClickListener(new View.OnClickListener() {

@@ -74,4 +74,7 @@
     <string name="dialog_delete_group_message">This permanently deletes the group and all of its members.</string>
     <string name="dialog_delete_member_title">Remove member?</string>
     <string name="dialog_delete_member_message">This permanently removes the member and their payment history from the group.</string>
+    <string name="unpaid_for_month">Unpaid for %1$s</string>
+    <string name="unpaid_members_icon">Unpaid members</string>
+    <string name="open_group">Open group</string>
 </resources>
