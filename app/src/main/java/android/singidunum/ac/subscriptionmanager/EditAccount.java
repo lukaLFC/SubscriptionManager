@@ -15,8 +15,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
@@ -27,12 +25,11 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageMetadata;
 import com.google.firebase.storage.StorageReference;
-import com.google.firebase.storage.UploadTask;
 import com.squareup.picasso.Picasso;
 
 import java.util.HashMap;
-import java.util.UUID;
 
 public class EditAccount extends AppCompatActivity {
     Toolbar toolbar;
@@ -144,8 +141,8 @@ public class EditAccount extends AppCompatActivity {
                     @Override
                     public void onComplete(@NonNull Task task) {
                         if (task.isSuccessful()) {
+                            // Upload first; uploadImage() closes the screen when it is done
                             uploadImage();
-                            finish();
                         } else {
                             Toast.makeText(EditAccount.this, "Failed to update", Toast.LENGTH_SHORT).show();
                         }
@@ -186,53 +183,40 @@ public class EditAccount extends AppCompatActivity {
         }
     }
 
+    /**
+     * Uploads the picked image, then saves its URL. The screen only closes once both succeed:
+     * closing earlier can revoke access to the picked file and make the upload fail.
+     */
     private void uploadImage() {
-        if (imageUri != null) {
-            // Get a reference to the Firebase Storage
-            StorageReference storageRef = FirebaseStorage.getInstance().getReference();
-
-            // Create a unique filename for the image
-            String filename = UUID.randomUUID().toString();
-
-            // Create a reference to the image file in Firebase Storage
-            StorageReference imageRef = storageRef.child("profile_images/" + filename);
-
-            // Upload the image file to Firebase Storage
-            imageRef.putFile(imageUri)
-                    .addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
-                        @Override
-                        public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
-                            // Get the download URL of the uploaded image
-                            imageRef.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                @Override
-                                public void onSuccess(Uri uri) {
-                                    String imageUrl = uri.toString();
-
-                                    // Update the profileImageUrl property in the User object
-                                    HashMap<String, Object> userMap = new HashMap<>();
-                                    userMap.put("profileImageUrl", imageUrl);
-
-                                    reference.updateChildren(userMap)
-                                            .addOnCompleteListener(new OnCompleteListener<Void>() {
-                                                @Override
-                                                public void onComplete(@NonNull Task<Void> task) {
-                                                    if (task.isSuccessful()) {
-                                                        Toast.makeText(EditAccount.this, "Profile image uploaded and saved", Toast.LENGTH_SHORT).show();
-                                                    } else {
-                                                        Toast.makeText(EditAccount.this, "Failed to upload profile image", Toast.LENGTH_SHORT).show();
-                                                    }
-                                                }
-                                            });
-                                }
-                            });
-                        }
-                    })
-                    .addOnFailureListener(new OnFailureListener() {
-                        @Override
-                        public void onFailure(@NonNull Exception e) {
-                            Toast.makeText(EditAccount.this, "Failed to upload profile image", Toast.LENGTH_SHORT).show();
-                        }
-                    });
+        if (imageUri == null || currentUser == null) {
+            finish();
+            return;
         }
+        // One file per user, so a new photo replaces the old one instead of piling up.
+        StorageReference imageRef = FirebaseStorage.getInstance().getReference()
+                .child("profile_images/" + currentUser.getUid() + ".jpg");
+
+        String mimeType = getContentResolver().getType(imageUri);
+        StorageMetadata metadata = new StorageMetadata.Builder()
+                .setContentType(mimeType != null ? mimeType : "image/jpeg")
+                .build();
+
+        imageRef.putFile(imageUri, metadata)
+                .continueWithTask(task -> {
+                    if (!task.isSuccessful()) {
+                        throw task.getException();
+                    }
+                    return imageRef.getDownloadUrl();
+                })
+                .addOnSuccessListener(uri -> reference.child("profileImageUrl").setValue(uri.toString())
+                        .addOnSuccessListener(unused -> finish())
+                        .addOnFailureListener(e -> showUploadError("Image uploaded, but saving it failed", e)))
+                .addOnFailureListener(e -> showUploadError("Image upload failed", e));
+    }
+
+    private void showUploadError(String prefix, Exception e) {
+        // Include Firebase's own message so the cause (e.g. storage rules) is visible
+        String detail = e != null && e.getMessage() != null ? e.getMessage() : "unknown error";
+        Toast.makeText(EditAccount.this, prefix + ": " + detail, Toast.LENGTH_LONG).show();
     }
 }

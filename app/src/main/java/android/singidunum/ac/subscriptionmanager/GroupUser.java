@@ -73,7 +73,7 @@ public class GroupUser {
     /** The start date, falling back to the old month/year strings for records not yet migrated. */
     @Exclude
     public Long resolveStartDate() {
-        if (userStartDate != null) return userStartDate;
+        if (userStartDate != null) return AppDates.startOfMonth(userStartDate);
         return AppDates.fromLegacy(legacyStartMonth, legacyStartYear);
     }
 

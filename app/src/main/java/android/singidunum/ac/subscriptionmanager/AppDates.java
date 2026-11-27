@@ -37,16 +37,29 @@ public final class AppDates {
         void onPicked(long utcMillis);
     }
 
-    /** Today's date as a stored value (00:00 UTC of the user's current calendar day). */
+    /** The current month, as a stored value (first day, 00:00 UTC). */
     public static long today() {
-        return MaterialDatePicker.todayInUtcMilliseconds();
+        return startOfMonth(MaterialDatePicker.todayInUtcMilliseconds());
     }
 
-    /** Full date for display, e.g. "January 5, 2026" (localized). */
+    /**
+     * Normalizes any date to the first day of its month (00:00 UTC). Only the month and year are
+     * meaningful for start dates, so this is what gets stored.
+     */
+    public static long startOfMonth(long utcMillis) {
+        Calendar calendar = Calendar.getInstance(UTC);
+        calendar.setTimeInMillis(utcMillis);
+        calendar.set(Calendar.DAY_OF_MONTH, 1);
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        return calendar.getTimeInMillis();
+    }
+
+    /** Month and year for display, e.g. "January 2026" (localized). */
     public static String format(long utcMillis) {
-        DateFormat format = DateFormat.getDateInstance(DateFormat.LONG, Locale.getDefault());
-        format.setTimeZone(UTC);
-        return format.format(utcMillis);
+        return formatMonth(utcMillis);
     }
 
     /** Month label used for the paid / unpaid month lists, e.g. "January 2026". */
@@ -112,6 +125,7 @@ public final class AppDates {
     public static void attachPicker(FragmentActivity activity, TextInputLayout layout, EditText field,
                                     @Nullable Long initialUtcMillis, OnDatePicked listener) {
         if (initialUtcMillis != null) {
+            initialUtcMillis = startOfMonth(initialUtcMillis);
             field.setText(format(initialUtcMillis));
         }
         // The only way to change the value is the picker, so the field is never free text.
@@ -122,10 +136,11 @@ public final class AppDates {
                     .setSelection(current[0] != null ? current[0] : today())
                     .build();
             picker.addOnPositiveButtonClickListener(selection -> {
-                current[0] = selection;
-                field.setText(format(selection));
+                long month = startOfMonth(selection);
+                current[0] = month;
+                field.setText(format(month));
                 layout.setError(null);
-                listener.onPicked(selection);
+                listener.onPicked(month);
             });
             picker.show(activity.getSupportFragmentManager(), "date_picker");
         };
