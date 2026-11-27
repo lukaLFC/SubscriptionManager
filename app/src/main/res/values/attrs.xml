@@ -1,0 +1,5 @@
+<resources>
+    <!-- Semantic roles that Material 3 has no slot for. Set in the theme, read in code. -->
+    <attr name="colorPaidContainer" format="color" />
+    <attr name="colorOnPaidContainer" format="color" />
+</resources>

@@ -135,16 +135,39 @@ public class ViewGroupActivity extends AppCompatActivity {
             @Override
             public void onComplete(@Nullable DatabaseError error, @NonNull DatabaseReference ref) {
                 if (error == null) {
-                    // Deletion successful
+                    // The group is gone; now remove the references that point to it
+                    removeGroupReference(getIntent().getStringExtra("adminId"), groupUid);
                     Toast.makeText(ViewGroupActivity.this, "Group deleted successfully", Toast.LENGTH_SHORT).show();
-                    // Finish the activity or perform any additional actions
                     finish();
                 } else {
-                    // Deletion failed
                     Toast.makeText(ViewGroupActivity.this, "Failed to delete group", Toast.LENGTH_SHORT).show();
                 }
             }
         });
+    }
+
+    /**
+     * Groups are listed under User/{uid}/groupIds as push-key -> groupId. Those keys are random,
+     * so find the entry whose value is this group and remove it.
+     */
+    private void removeGroupReference(@Nullable String userUid, String groupUid) {
+        if (userUid == null || userUid.isEmpty()) return;
+        db.getReference("User").child(userUid).child("groupIds")
+                .orderByValue()
+                .equalTo(groupUid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        for (DataSnapshot entry : snapshot.getChildren()) {
+                            entry.getRef().removeValue();
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        // Nothing to show the user: the group itself is already deleted
+                    }
+                });
     }
     private void actionBar() {
         setSupportActionBar(toolbar);

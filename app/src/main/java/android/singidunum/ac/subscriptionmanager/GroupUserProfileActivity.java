@@ -282,7 +282,7 @@ public class GroupUserProfileActivity extends AppCompatActivity {
     }
 
     /**
-     * Paid months use the secondary container colors, unpaid months the error container colors.
+     * Paid months use the green paid roles, unpaid months the error container colors.
      * Both come from the active theme, so they follow light/dark mode and dynamic color.
      */
     private MaterialCardView createMonthsCardView(String month, ViewGroup container, boolean paid) {
@@ -292,10 +292,10 @@ public class GroupUserProfileActivity extends AppCompatActivity {
         textViewUserMonths.setText(month);
 
         int containerAttr = paid
-                ? com.google.android.material.R.attr.colorSecondaryContainer
+                ? R.attr.colorPaidContainer
                 : com.google.android.material.R.attr.colorErrorContainer;
         int onContainerAttr = paid
-                ? com.google.android.material.R.attr.colorOnSecondaryContainer
+                ? R.attr.colorOnPaidContainer
                 : com.google.android.material.R.attr.colorOnErrorContainer;
         cardView.setCardBackgroundColor(MaterialColors.getColor(cardView, containerAttr));
         textViewUserMonths.setTextColor(MaterialColors.getColor(cardView, onContainerAttr));

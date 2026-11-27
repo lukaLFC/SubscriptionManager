@@ -73,4 +73,10 @@
     <color name="md_theme_dark_surfaceContainer">#1B2022</color>
     <color name="md_theme_dark_surfaceContainerHigh">#252B2D</color>
     <color name="md_theme_dark_surfaceContainerHighest">#303638</color>
+
+    <!-- Paid months. Green from the same tonal system as the main palette (seed #2E7D32). -->
+    <color name="paid_light_container">#A3F69C</color>
+    <color name="paid_light_on_container">#002400</color>
+    <color name="paid_dark_container">#00540C</color>
+    <color name="paid_dark_on_container">#A3F69C</color>
 </resources>

@@ -41,5 +41,7 @@
         <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
         <item name="android:navigationBarColor">?attr/colorSurface</item>
         <item name="android:windowLightNavigationBar">?attr/isLightTheme</item>
+        <item name="colorPaidContainer">@color/paid_dark_container</item>
+        <item name="colorOnPaidContainer">@color/paid_dark_on_container</item>
     </style>
 </resources>
